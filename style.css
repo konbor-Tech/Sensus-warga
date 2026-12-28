@@ -1,58 +1,158 @@
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f4f6f8;
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #0f172a;      /* Hitam-slate elegan. Bisa diganti #2563eb (biru) */
+  --accent-hover: #1e293b;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  padding: 16px;
-  color: #111827;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 32px 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
-  max-width: 600px;
-  margin: auto;
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--surface);
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 28px 0 12px;
+  color: var(--text);
 }
 
 label {
   display: block;
-  margin-top: 12px;
-  font-weight: 600;
-  font-size: 14px;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 input {
   width: 100%;
-  padding: 10px 12px;
-  margin-top: 6px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  box-sizing: border-box;
-  font-size: 15px;
+  padding: 11px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
 
 button {
   width: 100%;
-  margin-top: 16px;
-  padding: 12px;
-  background-color: #2563eb;
+  margin-top: 22px;
+  padding: 12px 16px;
+  background-color: var(--accent);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
 }
 
 button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+/* Tombol Logout kecil (jika pakai form login) */
+#btnLogout {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 14px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+#btnLogout:hover {
+  color: var(--text);
+  background: var(--bg);
+}
+
+#infoUser {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#pesanLogin {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #dc2626;
 }
 
 .kartu-warga {
-  border: 1px solid #e2e8f0;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   margin-top: 10px;
-  background: #f8fafc;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+  transition: border-color 0.2s;
+}
+
+.kartu-warga strong {
+  display: inline-block;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.kartu-warga:hover {
+  border-color: #cbd5e1;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .container {
+    padding: 20px;
+  }
 }
