@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SensusKu - Pendataan Warga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Form Pendataan Warga</h1>
+    <form id="formWarga">
+      <label>No. KK (16 digit)</label>
+      <input type="text" id="noKK" maxlength="16" required>
+      <label>NIK (16 digit)</label>
+      <input type="text" id="nik" maxlength="16" required>
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama" required>
+      <label>RT / RW</label>
+      <input type="text" id="rtrw" required>
+      <button type="submit">Simpan Data</button>
+    </form>
+    <h2>Daftar Warga</h2>
+    <div id="daftarWarga"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
