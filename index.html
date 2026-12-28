@@ -3,29 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SensusKu - Pendataan Warga</title>
+  <title>SensusKu — Portal Pendataan Kependudukan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="container">
-    <h1>Form Pendataan Warga</h1>
-    <form id="formWarga">
-      <label>No. KK (16 digit)</label>
-      <input type="text" id="noKK" maxlength="16" required>
-      <label>NIK (16 digit)</label>
-      <input type="text" id="nik" maxlength="16" required>
-      <label>Nama Lengkap</label>
-      <input type="text" id="nama" required>
-      <label>RT / RW</label>
-      <input type="text" id="rtrw" required>
-      <button type="submit">Simpan Data</button>
-    </form>
-    <h2>Daftar Warga</h2>
-    <div id="daftarWarga"></div>
-  </div>
-  <script src="script.js"></script>
+
+  <!-- Navigasi Atas -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        SensusKu
+      </a>
+      <nav class="nav-links">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#panduan">Panduan</a>
+      </nav>
+      <a href="#mulai" class="btn-nav">Masuk</a>
+    </div>
+  </header>
+
+  <!-- Bagian Utama (Hero) -->
+  <main class="page">
+    <section class="hero">
+      <span class="badge">Sistem Informasi Kependudukan</span>
+      <h1>Pendataan warga yang rapi, cepat, dan mudah diakses.</h1>
+      <p class="hero-desc">
+        Dirancang untuk mendukung pencatatan Kartu Keluarga, NIK, dan rekap wilayah dari tingkat RT/RW hingga desa dan kelurahan di seluruh Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a href="#mulai" class="btn-primary">Mulai Pendataan</a>
+        <a href="#keunggulan" class="btn-outline">Pelajari Fitur</a>
+      </div>
+    </section>
+
+    <!-- Ringkasan Statistik -->
+    <section id="ringkasan" class="stats-section">
+      <div class="stat-card">
+        <span class="stat-label">Total Penduduk</span>
+        <strong class="stat-value" id="statPenduduk">0</strong>
+        <span class="stat-note">Jiwa terdata</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Kartu Keluarga</span>
+        <strong class="stat-value" id="statKK">0</strong>
+        <span class="stat-note">Nomor KK aktif</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Wilayah Cakupan</span>
+        <strong class="stat-value" id="statRT">0</strong>
+        <span class="stat-note">Unit RT / RW</span>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="features-section">
+      <div class="section-heading">
+        <h2>Dirancang untuk kemudahan di lapangan</h2>
+        <p>Ringan dibuka lewat ponsel Android maupun komputer admin tanpa perlu instalasi rumit.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Validasi Otomatis</h3>
+          <p>Memeriksa format 16 digit NIK dan Nomor KK saat pencatatan untuk mengurangi kesalahan input.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Pencarian & Rekap</h3>
+          <p>Temukan data warga dalam hitungan detik dan unduh rekap dalam format CSV siap olah di Excel.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Responsif & Ringan</h3>
+          <p>Tampilan bersih yang menyesuaikan layar HP maupun laptop agar nyaman digunakan setiap hari.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Panduan Singkat -->
+    <section id="panduan" class="guide-section">
+      <div class="guide-box" id="mulai">
+        <div>
+          <h2>Siap memulai pendataan wilayah Anda?</h2>
+          <p>Gunakan perangkat apa saja dengan browser modern untuk mengelola catatan kependudukan secara terstruktur.</p>
+        </div>
+        <a href="pendataan.html" class="btn-primary">Buka Halaman Pendataan</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>SensusKu — Portal Data Kependudukan</span>
+      <span>Dibuat untuk kebutuhan administrasi wilayah yang modern</span>
+    </div>
+  </footer>
+
 </body>
 </html>
