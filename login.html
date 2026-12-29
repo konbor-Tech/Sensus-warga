@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SensusKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="auth-body">
+
+  <main class="auth-wrapper">
+    <a href="index.html" class="auth-back">← Kembali ke Beranda</a>
+
+    <section class="auth-card">
+      <div class="auth-header">
+        <div class="brand auth-brand">
+          <span class="brand-dot"></span>
+          SensusKu
+        </div>
+        <h1>Masuk Petugas</h1>
+        <p>Gunakan akun resmi petugas untuk mengakses pendataan dan rekap kependudukan.</p>
+      </div>
+
+      <form id="formLogin" class="auth-form">
+        <div class="field">
+          <label for="email">Email Petugas</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="nama@instansi.go.id"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password">Kata Sandi</label>
+            <button type="button" id="togglePassword" class="link-btn">Tampilkan</button>
+          </div>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Masukkan kata sandi"
+            required
+          >
+        </div>
+
+        <div class="auth-meta">
+          <label class="checkbox-label">
+            <input type="checkbox" id="ingatPerangkat">
+            <span>Ingat sesi di perangkat ini</span>
+          </label>
+        </div>
+
+        <button type="submit" id="btnSubmitLogin" class="btn-submit">Masuk</button>
+        <p id="pesanLogin" class="auth-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer">
+        <span>Belum punya akses? Hubungi koordinator wilayah atau admin RT/RW.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="login.js?v=1"></script>
+</body>
+</html>
