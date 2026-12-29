@@ -1,6 +1,7 @@
 // Ganti dengan kredensial proyek Supabase kamu saat sudah siap
-const SUPABASE_URL = 'https://PROJECT-ANDA.supabase.co';
-const SUPABASE_ANON_KEY = 'PUBLIC-ANON-KEY-ANDA';
+const SUPABASE_URL = https://fedhefjlookjnmtahymj.supabase
+const SUPABASE_ANON_KEY = sb_publishable_s4vx9Mmz0dSnGOmu83fcuQ_TZOOasg7
+
 
 const formLogin = document.getElementById('formLogin');
 const inputEmail = document.getElementById('email');
