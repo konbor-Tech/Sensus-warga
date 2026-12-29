@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendataan Warga — SensusKu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" style="display:none; max-width: 900px; margin: 2rem auto; padding: 1rem;">
+    <header style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <div>
+        <h1>Pendataan Warga</h1>
+        <p id="infoPetugas">Memuat sesi...</p>
+      </div>
+      <button id="btnLogout" type="button">Keluar</button>
+    </header>
+
+    <section>
+      <p>Sesi petugas aktif. Area form pendataan, pencarian, dan ekspor CSV siap ditempatkan di sini.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://fedhefjlookjnmtahymj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_s4vx9Mmz0dSnGOmu83fcuQ_TZOOasg7';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const appEl = document.getElementById('app');
+    const infoPetugasEl = document.getElementById('infoPetugas');
+    const btnLogout = document.getElementById('btnLogout');
+
+    async function cekSesi() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) {
+        window.location.replace('login.html');
+        return;
+      }
+      infoPetugasEl.textContent = `Petugas aktif: ${session.user.email}`;
+      appEl.style.display = 'block';
+    }
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (!session) {
+        window.location.replace('login.html');
+      }
+    });
+
+    btnLogout.addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      window.location.replace('login.html');
+    });
+
+    cekSesi();
+  </script>
+</body>
+</html>
