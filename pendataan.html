@@ -195,22 +195,34 @@
     cariInput.addEventListener('input', renderTabel);
 
     btnExportCsv.addEventListener('click', () => {
-      const headers = ['NIK', 'No_KK', 'Nama_Lengkap', 'RT_RW', 'Alamat', 'Petugas'];
-      const rows = dataWarga.map((r) => [
-        r.nik, r.no_kk || '', r.nama_lengkap, r.rt_rw || '', r.alamat, r.petugas_email || ''
-      ]);
-      const csv = [headers, ...rows]
-        .map((cols) => cols.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-        .join('\n');
+  const toExcelText = (val) => {
+    const clean = String(val ?? '').replace(/"/g, '""');
+    return `"=""${clean}"""`;
+  };
+  const toCsvText = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'sensus-warga.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+  const headers = ['NIK', 'No_KK', 'Nama_Lengkap', 'RT_RW', 'Alamat', 'Petugas'];
+  const rows = dataWarga.map((r) => [
+    r.nik ? toExcelText(r.nik) : '""',
+    r.no_kk ? toExcelText(r.no_kk) : '""',
+    toCsvText(r.nama_lengkap),
+    r.rt_rw ? toExcelText(r.rt_rw) : '""',
+    toCsvText(r.alamat),
+    toCsvText(r.petugas_email || '')
+  ]);
+
+  const csv = [headers.map(toCsvText), ...rows]
+    .map((cols) => cols.join(','))
+    .join('\r\n');
+
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'sensus-warga.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
 
     async function cekSesi() {
       const { data: { session } } = await supabaseClient.auth.getSession();
