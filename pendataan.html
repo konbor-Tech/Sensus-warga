@@ -5,19 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pendataan Warga — SensusKu</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 980px; margin: 2rem auto; padding: 0 1rem 3rem; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    input, button { padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #cbd5e1; font: inherit; }
+    button { cursor: pointer; background: #0f172a; color: #fff; border: none; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.danger { background: #dc2626; padding: 0.4rem 0.65rem; font-size: 0.85rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-bottom: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #e2e8f0; }
+    .status { margin-top: 0.6rem; font-size: 0.9rem; color: #334155; }
+  </style>
 </head>
 <body>
-  <main id="app" style="display:none; max-width: 900px; margin: 2rem auto; padding: 1rem;">
-    <header style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+  <main id="app" class="wrap" style="display:none;">
+    <header class="topbar">
       <div>
         <h1>Pendataan Warga</h1>
         <p id="infoPetugas">Memuat sesi...</p>
       </div>
-      <button id="btnLogout" type="button">Keluar</button>
+      <button id="btnLogout" class="secondary" type="button">Keluar</button>
     </header>
 
-    <section>
-      <p>Sesi petugas aktif. Area form pendataan, pencarian, dan ekspor CSV siap ditempatkan di sini.</p>
+    <section class="card">
+      <h2>Input Data Warga</h2>
+      <form id="formWarga">
+        <div class="grid">
+          <input id="nik" type="text" inputmode="numeric" maxlength="16" placeholder="NIK (16 digit)" required />
+          <input id="noKk" type="text" inputmode="numeric" maxlength="16" placeholder="No. KK (16 digit, opsional)" />
+          <input id="namaLengkap" type="text" placeholder="Nama Lengkap" required />
+          <input id="rtRw" type="text" placeholder="RT/RW (mis. 01/05)" />
+        </div>
+        <div style="margin-top:0.75rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <input id="alamat" type="text" placeholder="Alamat Lengkap" required style="flex:1; min-width:240px;" />
+          <button id="btnSimpan" type="submit">Simpan Data</button>
+        </div>
+      </form>
+      <p id="pesanForm" class="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="cariInput" type="search" placeholder="Cari NIK atau nama..." style="min-width:240px;" />
+        <button id="btnExportCsv" class="secondary" type="button">Ekspor CSV</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>NIK</th>
+              <th>No. KK</th>
+              <th>Nama</th>
+              <th>RT/RW</th>
+              <th>Alamat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyWarga"></tbody>
+        </table>
+      </div>
+      <p id="pesanTabel" class="status"></p>
     </section>
   </main>
 
@@ -27,9 +77,140 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_s4vx9Mmz0dSnGOmu83fcuQ_TZOOasg7';
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     const appEl = document.getElementById('app');
     const infoPetugasEl = document.getElementById('infoPetugas');
     const btnLogout = document.getElementById('btnLogout');
+    const formWarga = document.getElementById('formWarga');
+    const pesanForm = document.getElementById('pesanForm');
+    const pesanTabel = document.getElementById('pesanTabel');
+    const tbodyWarga = document.getElementById('tbodyWarga');
+    const cariInput = document.getElementById('cariInput');
+    const btnExportCsv = document.getElementById('btnExportCsv');
+
+    let currentUser = null;
+    let dataWarga = [];
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    async function muatData() {
+      pesanTabel.textContent = 'Memuat data warga...';
+      const { data, error } = await supabaseClient
+        .from('warga')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        pesanTabel.textContent = 'Gagal memuat data: ' + error.message;
+        return;
+      }
+
+      dataWarga = data || [];
+      renderTabel();
+    }
+
+    function renderTabel() {
+      const q = cariInput.value.trim().toLowerCase();
+      const filtered = dataWarga.filter((item) =>
+        (item.nik || '').toLowerCase().includes(q) ||
+        (item.nama_lengkap || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        tbodyWarga.innerHTML = '<tr><td colspan="6">Belum ada data warga.</td></tr>';
+        pesanTabel.textContent = `Total tampil: 0 dari ${dataWarga.length} data`;
+        return;
+      }
+
+      tbodyWarga.innerHTML = filtered.map((row) => `
+        <tr>
+          <td>${escapeHtml(row.nik)}</td>
+          <td>${escapeHtml(row.no_kk || '-')}</td>
+          <td>${escapeHtml(row.nama_lengkap)}</td>
+          <td>${escapeHtml(row.rt_rw || '-')}</td>
+          <td>${escapeHtml(row.alamat)}</td>
+          <td><button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button></td>
+        </tr>
+      `).join('');
+
+      pesanTabel.textContent = `Total tampil: ${filtered.length} dari ${dataWarga.length} data`;
+    }
+
+    window.hapusWarga = async function (id) {
+      if (!confirm('Hapus data warga ini?')) return;
+      const { error } = await supabaseClient.from('warga').delete().eq('id', id);
+      if (error) {
+        alert('Gagal menghapus: ' + error.message);
+        return;
+      }
+      await muatData();
+    };
+
+    formWarga.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nik = document.getElementById('nik').value.replace(/\D/g, '');
+      const noKk = document.getElementById('noKk').value.replace(/\D/g, '');
+      const namaLengkap = document.getElementById('namaLengkap').value.trim();
+      const rtRw = document.getElementById('rtRw').value.trim();
+      const alamat = document.getElementById('alamat').value.trim();
+
+      if (nik.length !== 16) {
+        pesanForm.textContent = 'NIK harus 16 digit angka.';
+        return;
+      }
+      if (noKk && noKk.length !== 16) {
+        pesanForm.textContent = 'No. KK harus 16 digit angka jika diisi.';
+        return;
+      }
+
+      const btnSimpan = document.getElementById('btnSimpan');
+      btnSimpan.disabled = true;
+      pesanForm.textContent = 'Menyimpan ke tabel warga...';
+
+      const { error } = await supabaseClient.from('warga').insert({
+        nik,
+        no_kk: noKk || null,
+        nama_lengkap: namaLengkap,
+        rt_rw: rtRw || null,
+        alamat,
+        petugas_email: currentUser?.email || null
+      });
+
+      btnSimpan.disabled = false;
+
+      if (error) {
+        pesanForm.textContent = 'Gagal menyimpan: ' + error.message;
+        return;
+      }
+
+      formWarga.reset();
+      pesanForm.textContent = 'Data berhasil disimpan ke Supabase.';
+      await muatData();
+    });
+
+    cariInput.addEventListener('input', renderTabel);
+
+    btnExportCsv.addEventListener('click', () => {
+      const headers = ['NIK', 'No_KK', 'Nama_Lengkap', 'RT_RW', 'Alamat', 'Petugas'];
+      const rows = dataWarga.map((r) => [
+        r.nik, r.no_kk || '', r.nama_lengkap, r.rt_rw || '', r.alamat, r.petugas_email || ''
+      ]);
+      const csv = [headers, ...rows]
+        .map((cols) => cols.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sensus-warga.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
     async function cekSesi() {
       const { data: { session } } = await supabaseClient.auth.getSession();
@@ -37,8 +218,10 @@
         window.location.replace('login.html');
         return;
       }
-      infoPetugasEl.textContent = `Petugas aktif: ${session.user.email}`;
+      currentUser = session.user;
+      infoPetugasEl.textContent = `Petugas aktif: ${currentUser.email}`;
       appEl.style.display = 'block';
+      await muatData();
     }
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
