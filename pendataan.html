@@ -42,6 +42,11 @@
         </div>
         <div style="margin-top:0.75rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
           <input id="alamat" type="text" placeholder="Alamat Lengkap" required style="flex:1; min-width:240px;" />
+          <select id="jenisKelamin" required style="min-width:160px;">
+  <option value="">-- Jenis Kelamin --</option>
+  <option value="Laki-laki">Laki-laki</option>
+  <option value="Perempuan">Perempuan</option>
+</select>
           <button id="btnSimpan" type="submit">Simpan Data</button>
           <button id="btnBatalEdit" class="secondary" type="button" style="display:none;">Batal</button>
         </div>
@@ -119,6 +124,7 @@ window.mulaiEditWarga = function (id) {
   document.getElementById('namaLengkap').value = row.nama_lengkap || '';
   document.getElementById('rtRw').value = row.rt_rw || '';
   document.getElementById('alamat').value = row.alamat || '';
+  document.getElementById('jenisKelamin').value = row.jenis_kelamin || '';
 
   btnSimpan.textContent = 'Update Data';
   if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
@@ -154,6 +160,7 @@ window.mulaiEditWarga = function (id) {
         (item.nik || '').toLowerCase().includes(q) ||
         (item.nama_lengkap || '').toLowerCase().includes(q)
       );
+      <td>${row.jenis_kelamin || '-'}</td>
 
       if (!filtered.length) {
         tbodyWarga.innerHTML = '<tr><td colspan="6">Belum ada data warga.</td></tr>';
@@ -195,6 +202,16 @@ window.mulaiEditWarga = function (id) {
       const namaLengkap = document.getElementById('namaLengkap').value.trim();
       const rtRw = document.getElementById('rtRw').value.trim();
       const alamat = document.getElementById('alamat').value.trim();
+     const jenisKelamin = document.getElementById('jenisKelamin').value;
+
+const payload = {
+  nik,
+  no_kk: noKk || null,
+  nama_lengkap: namaLengkap,
+  jenis_kelamin: jenisKelamin || null,
+  rt_rw: rtRw || null,
+  alamat
+};
 
       if (nik.length !== 16) {
         pesanForm.textContent = 'NIK harus 16 digit angka.';
