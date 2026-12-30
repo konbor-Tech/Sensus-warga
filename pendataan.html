@@ -92,6 +92,39 @@
     let currentUser = null;
     let dataWarga = [];
 
+    let editingId = null;
+const btnSimpan = document.getElementById('btnSimpan');
+const btnBatalEdit = document.getElementById('btnBatalEdit');
+
+function resetModeEdit() {
+  editingId = null;
+  formWarga.reset();
+  btnSimpan.textContent = 'Simpan Data';
+  if (btnBatalEdit) btnBatalEdit.style.display = 'none';
+}
+
+btnBatalEdit?.addEventListener('click', () => {
+  resetModeEdit();
+  pesanForm.textContent = 'Mode edit dibatalkan.';
+});
+
+window.mulaiEditWarga = function (id) {
+  const row = dataWarga.find((item) => String(item.id) === String(id));
+  if (!row) return;
+
+  editingId = row.id;
+  document.getElementById('nik').value = row.nik || '';
+  document.getElementById('noKk').value = row.no_kk || '';
+  document.getElementById('namaLengkap').value = row.nama_lengkap || '';
+  document.getElementById('rtRw').value = row.rt_rw || '';
+  document.getElementById('alamat').value = row.alamat || '';
+
+  btnSimpan.textContent = 'Update Data';
+  if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
+  pesanForm.textContent = `Mengedit data NIK ${row.nik}.`;
+  formWarga.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
     function escapeHtml(text) {
       const div = document.createElement('div');
       div.textContent = text ?? '';
@@ -173,27 +206,39 @@
 
       const btnSimpan = document.getElementById('btnSimpan');
       btnSimpan.disabled = true;
-      pesanForm.textContent = 'Menyimpan ke tabel warga...';
+      pesanForm.textContent = editingId
+        ? 'Memperbarui data warga...'
+        : 'Menyimpan ke tabel warga...';
 
-      const { error } = await supabaseClient.from('warga').insert({
+      const payload = {
         nik,
         no_kk: noKk || null,
         nama_lengkap: namaLengkap,
         rt_rw: rtRw || null,
-        alamat,
-        petugas_email: currentUser?.email || null
-      });
+        alamat
+      };
+
+      const sedangEdit = Boolean(editingId);
+      const { error } = sedangEdit
+        ? await supabaseClient.from('warga').update(payload).eq('id', editingId)
+        : await supabaseClient.from('warga').insert({
+            ...payload,
+            petugas_email: currentUser?.email || null
+          });
 
       btnSimpan.disabled = false;
 
       if (error) {
-        pesanForm.textContent = 'Gagal menyimpan: ' + error.message;
+        pesanForm.textContent = `Gagal menyimpan: ${error.message}`;
         return;
       }
 
-      formWarga.reset();
-      pesanForm.textContent = 'Data berhasil disimpan ke Supabase.';
+      resetModeEdit();
+      pesanForm.textContent = sedangEdit
+        ? 'Data berhasil diperbarui di Supabase.'
+        : 'Data berhasil disimpan ke Supabase.';
       await muatData();
+    });
     });
 
     cariInput.addEventListener('input', renderTabel);
