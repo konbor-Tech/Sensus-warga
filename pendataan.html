@@ -158,9 +158,9 @@ window.mulaiEditWarga = function (id) {
       const q = cariInput.value.trim().toLowerCase();
       const filtered = dataWarga.filter((item) =>
         (item.nik || '').toLowerCase().includes(q) ||
-        (item.nama_lengkap || '').toLowerCase().includes(q)
+        (item.nama_lengkap || '').toLowerCase().includes(q)                                
       );
-      <td>${row.jenis_kelamin || '-'}</td>
+      
 
       if (!filtered.length) {
         tbodyWarga.innerHTML = '<tr><td colspan="6">Belum ada data warga.</td></tr>';
@@ -175,6 +175,7 @@ window.mulaiEditWarga = function (id) {
           <td>${escapeHtml(row.nama_lengkap)}</td>
           <td>${escapeHtml(row.rt_rw || '-')}</td>
           <td>${escapeHtml(row.alamat)}</td>
+          <td>${escapeHtml(row.jenis_kelamin || '-'}</td>
           <td class="aksi-group">
             <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
             <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
