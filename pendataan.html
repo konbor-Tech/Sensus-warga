@@ -43,6 +43,7 @@
         <div style="margin-top:0.75rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
           <input id="alamat" type="text" placeholder="Alamat Lengkap" required style="flex:1; min-width:240px;" />
           <select id="jenisKelamin" required style="min-width:160px;">
+            <input id="tempatLahir" type="text" placeholder="Tempat Lahir" />
   <option value="">-- Jenis Kelamin --</option>
   <option value="Laki-laki">Laki-laki</option>
   <option value="Perempuan">Perempuan</option>
@@ -125,6 +126,7 @@ window.mulaiEditWarga = function (id) {
   document.getElementById('rtRw').value = row.rt_rw || '';
   document.getElementById('alamat').value = row.alamat || '';
   document.getElementById('jenisKelamin').value = row.jenis_kelamin || '';
+  document.getElementById('tempatLahir').value = row.tempat_lahir || '';
 
   btnSimpan.textContent = 'Update Data';
   if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
@@ -176,6 +178,7 @@ window.mulaiEditWarga = function (id) {
           <td>${escapeHtml(row.rt_rw || '-')}</td>
           <td>${escapeHtml(row.alamat)}</td>
           <td>${escapeHtml(row.jenis_kelamin || '-')}</td>
+          <td>${escapeHtml(row.tempat_lahir || '-')}</td>
           <td class="aksi-group">
             <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
             <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
@@ -204,15 +207,18 @@ window.mulaiEditWarga = function (id) {
       const rtRw = document.getElementById('rtRw').value.trim();
       const alamat = document.getElementById('alamat').value.trim();
      const jenisKelamin = document.getElementById('jenisKelamin').value;
+     const tempatLahir = document.getElementById('tempatLahir').value.trim();
 
 const payload = {
   nik,
   no_kk: noKk || null,
   nama_lengkap: namaLengkap,
   jenis_kelamin: jenisKelamin || null,
+  tempat_lahir: tempatLahir || null,
   rt_rw: rtRw || null,
   alamat
 };
+
 
       if (nik.length !== 16) {
         pesanForm.textContent = 'NIK harus 16 digit angka.';
