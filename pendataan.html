@@ -133,10 +133,13 @@
           <td>${escapeHtml(row.nama_lengkap)}</td>
           <td>${escapeHtml(row.rt_rw || '-')}</td>
           <td>${escapeHtml(row.alamat)}</td>
-          <td><button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button></td>
+          <td class="aksi-group">
+            <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
+            <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
+          </td>
         </tr>
       `).join('');
-
+      
       pesanTabel.textContent = `Total tampil: ${filtered.length} dari ${dataWarga.length} data`;
     }
 
