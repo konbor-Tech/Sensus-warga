@@ -508,5 +508,13 @@ a {
   line-height: 1.5;
 } 
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.wrap { max-width: 980px; margin: 2rem auto; padding: 0 1rem 3rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--border); }
+.status { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
 .toolbar button { white-space: nowrap; flex-shrink: 0; }
 .aksi-group { display: flex; gap: 0.4rem; flex-wrap: nowrap; }
