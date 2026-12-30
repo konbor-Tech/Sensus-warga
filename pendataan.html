@@ -187,7 +187,7 @@ window.mulaiEditWarga = function (id) {
       await muatData();
     };
 
-    formWarga.addEventListener('submit', async (e) => {
+   formWarga.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nik = document.getElementById('nik').value.replace(/\D/g, '');
       const noKk = document.getElementById('noKk').value.replace(/\D/g, '');
@@ -204,7 +204,6 @@ window.mulaiEditWarga = function (id) {
         return;
       }
 
-      const btnSimpan = document.getElementById('btnSimpan');
       btnSimpan.disabled = true;
       pesanForm.textContent = editingId
         ? 'Memperbarui data warga...'
@@ -238,7 +237,6 @@ window.mulaiEditWarga = function (id) {
         ? 'Data berhasil diperbarui di Supabase.'
         : 'Data berhasil disimpan ke Supabase.';
       await muatData();
-    });
     });
 
     cariInput.addEventListener('input', renderTabel);
