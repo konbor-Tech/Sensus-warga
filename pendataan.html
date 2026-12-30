@@ -228,13 +228,7 @@ const payload = {
         ? 'Memperbarui data warga...'
         : 'Menyimpan ke tabel warga...';
 
-      const payload = {
-        nik,
-        no_kk: noKk || null,
-        nama_lengkap: namaLengkap,
-        rt_rw: rtRw || null,
-        alamat
-      };
+    
 
       const sedangEdit = Boolean(editingId);
       const { error } = sedangEdit
