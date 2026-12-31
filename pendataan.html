@@ -48,6 +48,7 @@
   <option value="Perempuan">Perempuan</option>
 </select>
           <input id="tempatLahir" type="text" placeholder="Tempat Lahir" />
+          <input id="tanggalLahir" type="date" aria-label="Tanggal Lahir" />
           <button id="btnSimpan" type="submit">Simpan Data</button>
           <button id="btnBatalEdit" class="secondary" type="button" style="display:none;">Batal</button>
         </div>
@@ -127,6 +128,7 @@ window.mulaiEditWarga = function (id) {
   document.getElementById('alamat').value = row.alamat || '';
   document.getElementById('jenisKelamin').value = row.jenis_kelamin || '';
   document.getElementById('tempatLahir').value = row.tempat_lahir || '';
+  document.getElementById('tanggalLahir').value = row.tanggal_lahir || '';
 
   btnSimpan.textContent = 'Update Data';
   if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
@@ -179,6 +181,7 @@ window.mulaiEditWarga = function (id) {
           <td>${escapeHtml(row.alamat)}</td>
           <td>${escapeHtml(row.jenis_kelamin || '-')}</td>
           <td>${escapeHtml(row.tempat_lahir || '-')}</td>
+          <td>${escapeHtml(row.tanggal_lahir || '-')}</td>
           <td class="aksi-group">
             <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
             <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
@@ -208,6 +211,7 @@ window.mulaiEditWarga = function (id) {
       const alamat = document.getElementById('alamat').value.trim();
      const jenisKelamin = document.getElementById('jenisKelamin').value;
      const tempatLahir = document.getElementById('tempatLahir').value.trim();
+     const tanggalLahir = document.getElementById('tanggalLahir').value;
 
 const payload = {
   nik,
@@ -215,6 +219,7 @@ const payload = {
   nama_lengkap: namaLengkap,
   jenis_kelamin: jenisKelamin || null,
   tempat_lahir: tempatLahir || null,
+  tanggal_lahir: tanggalLahir || null,
   rt_rw: rtRw || null,
   alamat
 };
