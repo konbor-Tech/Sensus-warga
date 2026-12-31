@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pendataan Warga — SensusKu</title>
+  <title>Pendataan Warga — ErteKu</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:," />
   <style>
@@ -49,6 +49,13 @@
 </select>
           <input id="tempatLahir" type="text" placeholder="Tempat Lahir" />
           <input id="tanggalLahir" type="date" aria-label="Tanggal Lahir" />
+          <select id="statusPerkawinan" aria-label="Status Perkawinan">
+  <option value="">-- Status Perkawinan --</option>
+  <option value="Belum Kawin">Belum Kawin</option>
+  <option value="Kawin">Kawin</option>
+  <option value="Cerai Hidup">Cerai Hidup</option>
+  <option value="Cerai Mati">Cerai Mati</option>
+</select>
           <button id="btnSimpan" type="submit">Simpan Data</button>
           <button id="btnBatalEdit" class="secondary" type="button" style="display:none;">Batal</button>
         </div>
@@ -129,6 +136,7 @@ window.mulaiEditWarga = function (id) {
   document.getElementById('jenisKelamin').value = row.jenis_kelamin || '';
   document.getElementById('tempatLahir').value = row.tempat_lahir || '';
   document.getElementById('tanggalLahir').value = row.tanggal_lahir || '';
+  document.getElementById('statusPerkawinan').value = row.status_perkawinan || '';
 
   btnSimpan.textContent = 'Update Data';
   if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
@@ -182,6 +190,7 @@ window.mulaiEditWarga = function (id) {
           <td>${escapeHtml(row.jenis_kelamin || '-')}</td>
           <td>${escapeHtml(row.tempat_lahir || '-')}</td>
           <td>${escapeHtml(row.tanggal_lahir || '-')}</td>
+          <td>${escapeHtml(row.status_perkawinan || '-')}</td>
           <td class="aksi-group">
             <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
             <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
@@ -212,6 +221,7 @@ window.mulaiEditWarga = function (id) {
      const jenisKelamin = document.getElementById('jenisKelamin').value;
      const tempatLahir = document.getElementById('tempatLahir').value.trim();
      const tanggalLahir = document.getElementById('tanggalLahir').value;
+     const statusPerkawinan = document.getElementById('statusPerkawinan').value;
 
 const payload = {
   nik,
@@ -220,11 +230,12 @@ const payload = {
   jenis_kelamin: jenisKelamin || null,
   tempat_lahir: tempatLahir || null,
   tanggal_lahir: tanggalLahir || null,
+  status_perkawinan: statusPerkawinan || null,
   rt_rw: rtRw || null,
   alamat
 };
 
-
+     
       if (nik.length !== 16) {
         pesanForm.textContent = 'NIK harus 16 digit angka.';
         return;
