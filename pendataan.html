@@ -34,19 +34,22 @@
     <section class="card">
       <h2>Input Data Warga</h2>
       <form id="formWarga">
-        <div class="grid">
-          <input id="nik" type="text" inputmode="numeric" maxlength="16" placeholder="NIK (16 digit)" required />
-          <input id="noKk" type="text" inputmode="numeric" maxlength="16" placeholder="No. KK (16 digit, opsional)" />
-          <input id="namaLengkap" type="text" placeholder="Nama Lengkap" required />
-          <input id="rtRw" type="text" placeholder="RT/RW (mis. 01/05)" />
-        </div>
-        <div style="margin-top:0.75rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <input id="alamat" type="text" placeholder="Alamat Lengkap" required style="flex:1; min-width:240px;" />
-          <select id="jenisKelamin" required style="min-width:160px;"> 
-  <option value="">-- Jenis Kelamin --</option>
-  <option value="Laki-laki">Laki-laki</option>
-  <option value="Perempuan">Perempuan</option>
-</select>
+  <div style="display:flex; flex-direction:column; gap:0.75rem; max-width:520px;">
+    <input id="nik" type="text" inputmode="numeric" maxlength="16" placeholder="NIK (16 digit)" required />
+    <input id="noKk" type="text" inputmode="numeric" maxlength="16" placeholder="No. KK (16 digit, opsional)" />
+    <input id="namaLengkap" type="text" placeholder="Nama Lengkap" required />
+    <input id="rtRw" type="text" placeholder="RT/RW (mis. 01/05)" />
+    <input id="alamat" type="text" placeholder="Alamat Lengkap" required />
+
+    <select id="jenisKelamin" required>
+      <option value="">-- Jenis Kelamin --</option>
+      <option value="Laki-laki">Laki-laki</option>
+      <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <!-- tempatLahir, tanggalLahir, statusPerkawinan, agama tinggal taruh di bawahnya -->
+  </div>
+</form>
           <input id="tempatLahir" type="text" placeholder="Tempat Lahir" />
           <input id="tanggalLahir" type="date" aria-label="Tanggal Lahir" />
           <select id="statusPerkawinan" aria-label="Status Perkawinan">
