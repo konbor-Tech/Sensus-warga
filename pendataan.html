@@ -56,6 +56,16 @@
   <option value="Cerai Hidup">Cerai Hidup</option>
   <option value="Cerai Mati">Cerai Mati</option>
 </select>
+          <select id="agama" aria-label="Agama">
+  <option value="">-- Agama --</option>
+  <option value="Islam">Islam</option>
+  <option value="Kristen">Kristen</option>
+  <option value="Katolik">Katolik</option>
+  <option value="Hindu">Hindu</option>
+  <option value="Buddha">Buddha</option>
+  <option value="Konghucu">Konghucu</option>
+  <option value="Kepercayaan">Kepercayaan</option>
+</select>
           <button id="btnSimpan" type="submit">Simpan Data</button>
           <button id="btnBatalEdit" class="secondary" type="button" style="display:none;">Batal</button>
         </div>
@@ -137,6 +147,7 @@ window.mulaiEditWarga = function (id) {
   document.getElementById('tempatLahir').value = row.tempat_lahir || '';
   document.getElementById('tanggalLahir').value = row.tanggal_lahir || '';
   document.getElementById('statusPerkawinan').value = row.status_perkawinan || '';
+  document.getElementById('agama').value = row.agama || '';
 
   btnSimpan.textContent = 'Update Data';
   if (btnBatalEdit) btnBatalEdit.style.display = 'inline-block';
@@ -191,6 +202,7 @@ window.mulaiEditWarga = function (id) {
           <td>${escapeHtml(row.tempat_lahir || '-')}</td>
           <td>${escapeHtml(row.tanggal_lahir || '-')}</td>
           <td>${escapeHtml(row.status_perkawinan || '-')}</td>
+          <td>${escapeHtml(row.agama || '-')}</td>
           <td class="aksi-group">
             <button class="secondary" type="button" onclick="mulaiEditWarga('${row.id}')">Edit</button>
             <button class="danger" type="button" onclick="hapusWarga('${row.id}')">Hapus</button>
@@ -222,6 +234,7 @@ window.mulaiEditWarga = function (id) {
      const tempatLahir = document.getElementById('tempatLahir').value.trim();
      const tanggalLahir = document.getElementById('tanggalLahir').value;
      const statusPerkawinan = document.getElementById('statusPerkawinan').value;
+     const agama = document.getElementById('agama').value;
 
 const payload = {
   nik,
@@ -231,9 +244,11 @@ const payload = {
   tempat_lahir: tempatLahir || null,
   tanggal_lahir: tanggalLahir || null,
   status_perkawinan: statusPerkawinan || null,
+  agama: agama || null,
   rt_rw: rtRw || null,
   alamat
 };
+
 
      
       if (nik.length !== 16) {
